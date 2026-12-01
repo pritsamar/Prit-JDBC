@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.learning.entity.Employee;
@@ -20,7 +21,7 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	static {
 
 		try {
-			connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/ducat", "root", "root");
+			connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/advjava", "root", "root");
 
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -104,15 +105,42 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	}
 
 	@Override
-	public List<Employee> getAllEmployee() {
-		// TODO Auto-generated method stub
-		return null;
+	public List<Employee> getAllEmployee() throws SQLException {
+		
+		Statement statement = connection.createStatement();
+		ResultSet resultSet = statement.executeQuery("SELECT * FROM EMPLOYEE");
+		System.err.println("SELECT * FROM EMPLOYEE");
+		
+		List<Employee> emp = new ArrayList<Employee>();
+		
+		while(resultSet.next()) {
+			emp.add(new Employee(
+							resultSet.getInt(1),
+							resultSet.getString(2),
+							resultSet.getString(3),
+							resultSet.getInt(4)
+							));
+		}
+		
+		return emp;
 	}
 
 	@Override
-	public Employee getEmployeeByName(String name) {
-		// TODO Auto-generated method stub
-		return null;
+	public Employee getEmployeeByName(String name) throws SQLException {
+		Statement stmt= connection.createStatement();
+		ResultSet resultSet = stmt.executeQuery("select name form emplooyee where name = '" + name+"'");
+		
+		
+		if(resultSet.next() != false) {
+			return new Employee(
+							resultSet.getInt(1),
+							resultSet.getString(2),
+							resultSet.getString(3),
+							resultSet.getInt(4)
+							);
+		}else {
+			return null;
+		}
 	}
 
 }

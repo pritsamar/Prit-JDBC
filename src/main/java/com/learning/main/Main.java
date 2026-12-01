@@ -18,8 +18,11 @@ public class Main {
 //		edao.updateEmployee(e);
 //		edao.deleteEmployeeById(13);
 //		edao.printAllEmployee();
-
-		System.err.println(edao.getEmployeeById(10));
+		
+		System.out.println(edao.getAllEmployee());
+		
+		
+		System.err.println(edao.getEmployeeById(1));
 		
 		
 		System.out.println("Congrats............");
