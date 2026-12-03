@@ -128,9 +128,11 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	@Override
 	public Employee getEmployeeByName(String name) throws SQLException {
 		Statement stmt= connection.createStatement();
-		ResultSet resultSet = stmt.executeQuery("select name form emplooyee where name = '" + name+"'");
+		ResultSet resultSet = stmt.executeQuery("select * from employee where name = '" + name+"'");
 		
 		
+		System.err.println("select * from employee where name = '" + name+"'");
+
 		if(resultSet.next() != false) {
 			return new Employee(
 							resultSet.getInt(1),
@@ -141,6 +143,7 @@ public class EmployeeDaoImpl implements EmployeeDao {
 		}else {
 			return null;
 		}
+		
 	}
 
 }

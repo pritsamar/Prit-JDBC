@@ -7,7 +7,7 @@ import com.learning.entity.Employee;
 
 public interface EmployeeDao {
 
-	public void saveEmployee(Employee employee);
+	void saveEmployee(Employee employee);
 
 	public void updateEmployee(Employee employee)throws SQLException;
 

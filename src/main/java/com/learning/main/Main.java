@@ -21,8 +21,11 @@ public class Main {
 		
 		System.out.println(edao.getAllEmployee());
 		
+		System.out.println("====================================");
 		
-		System.err.println(edao.getEmployeeById(1));
+		System.out.println(edao.getEmployeeByName("ankit"));
+		
+		
 		
 		
 		System.out.println("Congrats............");
