@@ -6,6 +6,9 @@ import com.learning.dao.EmployeeDao;
 import com.learning.dao.EmployeeDaoImpl;
 import com.learning.entity.Employee;
 
+/**
+ * 
+ */
 public class Main {
 
 	public static void main(String[] args) throws SQLException {
@@ -23,7 +26,7 @@ public class Main {
 		
 		System.out.println("====================================");
 		
-		System.out.println(edao.getEmployeeByName("ankit"));
+//		System.out.println(edao.getEmployeeByName("ankit"));
 		
 		
 		

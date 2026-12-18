@@ -15,6 +15,8 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	public static final String INSERT_QUERY = "INSERT INTO EMPLOYEE (ID, NAME, GENDER, SALARY) VALUES (%d,'%s','%s',%d)";
 	public static final String UPDATE_QUERY = "UPDATE EMPLOYEE SET NAME = '%s' , SALARY = %d WHERE ID = %d";
 	public static final String DELETE_QUERY = "DELETE FROM EMPLOYEE WHERE ID = %d";
+	public static final String SELECT_QUERY = "SELECT id,name,gender,salary FROM EMPLOYEE";
+	
 
 	private static Connection connection;
 
@@ -75,7 +77,7 @@ public class EmployeeDaoImpl implements EmployeeDao {
 		Statement statement = connection.createStatement();
 
 		ResultSet resultSet = statement.executeQuery("SELECT * FROM EMPLOYEE WHERE ID = " + id);
-		System.err.println("SELECT * FROM EMPLOYEE WHERE ID = " + id);
+		System.err.println(SELECT_QUERY + id);
 		Employee e = new Employee();
 		resultSet.next();
 
@@ -92,8 +94,8 @@ public class EmployeeDaoImpl implements EmployeeDao {
 
 		Statement statement = connection.createStatement();
 
-		ResultSet resultSet = statement.executeQuery("SELECT * FROM EMPLOYEE");
-		System.err.println("SELECT * FROM EMPLOYEE");
+		ResultSet resultSet = statement.executeQuery(SELECT_QUERY);
+		System.err.println(SELECT_QUERY);
 
 		while (resultSet.next()) {
 
@@ -108,8 +110,8 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	public List<Employee> getAllEmployee() throws SQLException {
 		
 		Statement statement = connection.createStatement();
-		ResultSet resultSet = statement.executeQuery("SELECT * FROM EMPLOYEE");
-		System.err.println("SELECT * FROM EMPLOYEE");
+		ResultSet resultSet = statement.executeQuery(SELECT_QUERY);
+		System.err.println(SELECT_QUERY);
 		
 		List<Employee> emp = new ArrayList<Employee>();
 		
@@ -128,10 +130,10 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	@Override
 	public Employee getEmployeeByName(String name) throws SQLException {
 		Statement stmt= connection.createStatement();
-		ResultSet resultSet = stmt.executeQuery("select * from employee where name = '" + name+"'");
+		ResultSet resultSet = stmt.executeQuery(SELECT_QUERY + " where name = " + "'" + name+"'");
 		
 		
-		System.err.println("select * from employee where name = '" + name+"'");
+		System.err.println(SELECT_QUERY + " where name = " + "'" + name+"'");
 
 		if(resultSet.next() != false) {
 			return new Employee(
