@@ -20,7 +20,7 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	static {
 
 		try {
-			connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/ducat", "root", "root");
+			connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/advjava", "root", "root");
 		
 		
 		} catch (SQLException e) {

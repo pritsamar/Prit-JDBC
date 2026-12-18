@@ -16,7 +16,9 @@ public class Main {
 		
 //		edao.saveEmployee(e);
 //		edao.updateEmployee(e);
-		edao.deleteEmployeeById(13);
+//		edao.deleteEmployeeById(13);
+		
+		edao.printAllEmployee();
 		
 		System.out.println("Congrats............");
 		
